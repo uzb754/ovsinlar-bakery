@@ -1,0 +1,880 @@
+/* 1. Shriftlar va Reset */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  background-color: #fff;
+  color: #000;
+  line-height: 1.5;
+}
+
+/* 2. Konteyner - hamma narsani tartibga soluvchi asos */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 3. Navbar - Elementlarni yonma-yon qilish */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 35px;
+}
+
+.nav-links li {
+  font-weight: 600;
+  color: #666;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-links li.active {
+  color: #000;
+}
+
+/* 4. Hero Section */
+.hero-section {
+  padding: 80px 0;
+  max-width: 800px;
+}
+
+.mini-badge {
+  background: #f5f5f5;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #999;
+  text-transform: uppercase;
+}
+
+.hero-section h1 {
+  font-size: 60px;
+  font-weight: 800;
+  margin: 20px 0;
+  line-height: 1.1;
+}
+
+.hero-section h1 span {
+  color: #bfa37e; /* Tilla rang urg'u */
+}
+
+/* 5. Mahsulotlar - 3 talik Grid */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.product-card {
+  border-radius: 20px;
+  border: 1px solid #eee;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.product-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 20px;
+}
+
+/* 6. Tugmalar */
+.btn-black {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-gold {
+  background: #bfa37e;
+  color: #fff;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-right: 12px;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #ddd;
+  padding: 14px 30px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 7. Footer - Mana o'sha qism */
+.footer {
+  margin-top: 100px;
+  padding: 60px 0 30px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.footer-brand h3 {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.footer-info h4 {
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #f9f9f9;
+  padding-top: 20px;
+}
+
+.dev-name {
+  color: #bfa37e;
+  font-weight: 600;
+}@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* NAVBAR */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+.logo-wrapper { display: flex; align-items: center; gap: 10px; }
+.site-logo { width: 40px; height: 40px; border-radius: 50%; }
+.nav-links { display: flex; list-style: none; gap: 30px; }
+.nav-links li { cursor: pointer; font-weight: 600; color: #666; }
+.nav-links li.active { color: #000; }
+
+/* HERO CAROUSEL */
+.hero-carousel {
+  background: #000; /* Qora fon rasmdagidek */
+  color: #fff;
+  padding: 100px 50px;
+  border-radius: 30px;
+  margin-top: 20px;
+  position: relative;
+}
+.hero-carousel h1 { font-size: 50px; margin: 20px 0; }
+.hero-carousel h1 span { color: #bfa37e; }
+.carousel-dots { position: absolute; bottom: 20px; left: 50px; display: flex; gap: 10px; }
+.dot { width: 15px; height: 5px; background: #555; border-radius: 10px; }
+.dot.active { background: #fff; width: 30px; }
+
+/* QIDIRUV VA FILTR */
+.search-bar { margin: 40px 0; }
+.search-bar input {
+  width: 100%; padding: 15px; border-radius: 10px; border: 1px solid #eee; margin-bottom: 20px;
+}
+.filter-btns { display: flex; gap: 10px; }
+.filter-btn { padding: 8px 16px; border-radius: 8px; border: 1px solid #eee; background: #fff; cursor: pointer; font-size: 13px; }
+.filter-btn.active { background: #000; color: #fff; }
+
+/* MAHSULOTLAR VA RASMLARNI TO'G'IRLASH */
+.menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.img-box {
+  width: 100%; height: 250px; /* RASMNI UZUN BO'LIB KETISHIDAN ASRASH */
+  overflow: hidden; border-radius: 20px;
+}
+.img-box img { width: 100%; height: 100%; object-fit: cover; } /* Rasmni to'g'ri kesish */
+
+/* FOOTER */
+.footer { margin-top: 80px; border-top: 1px solid #eee; padding: 60px 0 20px; }
+.footer-grid { display: flex; justify-content: space-between; margin-bottom: 40px; }
+.footer-info h4 { font-size: 12px; color: #aaa; margin-bottom: 10px; }
+.dev { color: #bfa37e; font-weight: 700; text-decoration: underline; }
+
+/* TUGMALAR */
+.btn-gold { background: #bfa37e; color: #fff; border: none; padding: 12px 25px; border-radius: 10px; font-weight: 700; margin-right: 15px; }
+.btn-outline { background: transparent; border: 1px solid #fff; color: #fff; padding: 12px 25px; border-radius: 10px; }
+.btn-black { background: #000; color: #fff; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; }/* ABOUT SECTION STYLES */
+.about-page {
+  padding: 80px 0;
+}
+
+.about-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.about-grid {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.about-image {
+  flex: 1;
+  height: 500px;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-text h3 {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: #1a1a1a;
+}
+
+.about-text p {
+  font-size: 18px;
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.about-features {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.feature-item span {
+  width: 25px;
+  height: 25px;
+  background: #bfa37e; /* Tilla rang */
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.feature-item p {
+  margin-bottom: 0;
+  font-weight: 600;
+  font-size: 16px;
+  color: #333;
+}
+
+/* Moslashuvchanlik (Mobile) */
+@media (max-width: 992px) {
+  .about-grid {
+    flex-direction: column;
+  }
+  .about-image {
+    width: 100%;
+    height: 350px;
+  }
+}.about-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  padding: 60px 0;
+}
+
+.about-info {
+  flex: 1;
+}
+
+.about-info h2 {
+  font-size: 42px;
+  font-weight: 800;
+  margin: 20px 0;
+  line-height: 1.2;
+}
+
+.about-info h2 span {
+  color: #bfa37e; /* Tilla rang urg'u */
+}
+
+/* RASMNI TO'G'IRLASH */
+.about-img-wrapper {
+  flex: 1;
+  height: 450px;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.about-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Rasm cho'zilmasligi uchun juda muhim! */
+}
+
+/* Mobil qurilmalar uchun */
+@media (max-width: 768px) {
+  .about-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  .about-img-wrapper {
+    width: 100%;
+    height: 300px;
+  }
+}@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+body { background: #fff; overflow-x: hidden; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* NAVBAR */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #f5f5f5; }
+.logo-wrapper { display: flex; align-items: center; gap: 10px; }
+.site-logo { width: 42px; height: 42px; border-radius: 50%; }
+.logo-text { font-size: 22px; font-weight: 800; }
+.nav-links { display: flex; list-style: none; gap: 30px; }
+.nav-links li { cursor: pointer; font-weight: 600; color: #666; transition: 0.3s; }
+.nav-links li.active { color: #000; }
+
+/* HERO CAROUSEL */
+.hero-card {
+  background: #000;
+  color: #fff;
+  border-radius: 30px;
+  padding: 100px 60px;
+  margin-top: 30px;
+  position: relative;
+}
+.hero-content h1 { font-size: 56px; line-height: 1.1; margin: 20px 0; }
+.hero-content h1 span { color: #bfa37e; }
+.hero-content p { color: #ccc; font-size: 18px; margin-bottom: 30px; }
+.carousel-dots { position: absolute; bottom: 30px; left: 60px; display: flex; gap: 8px; }
+.dot { width: 12px; height: 4px; background: #444; border-radius: 10px; }
+.dot.active { width: 30px; background: #fff; }
+
+/* MENU & SEARCH */
+.search-area { margin: 40px 0; }
+.search-input { width: 100%; padding: 15px 20px; border-radius: 12px; border: 1px solid #eee; font-size: 16px; margin-bottom: 20px; outline: none; }
+.filter-group { display: flex; gap: 10px; }
+.filter-btn { padding: 10px 20px; border-radius: 10px; border: 1px solid #eee; background: #fff; cursor: pointer; font-weight: 600; }
+.filter-btn.active { background: #000; color: #fff; border-color: #000; }
+
+/* PRODUCTS GRID */
+.menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px; }
+.product-card { border: 1px solid #f0f0f0; border-radius: 20px; overflow: hidden; transition: 0.3s; }
+.img-holder { width: 100%; height: 260px; overflow: hidden; }
+.img-holder img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+.product-card:hover img { transform: scale(1.05); }
+.product-info { padding: 20px; }
+.price { color: #bfa37e; font-weight: 800; margin-top: 5px; }
+
+/* ABOUT SECTION */
+.about-grid { display: flex; align-items: center; gap: 60px; padding: 80px 0; }
+.about-text { flex: 1; }
+.about-img-box { flex: 1; height: 450px; border-radius: 30px; overflow: hidden; }
+.about-img-box img { width: 100%; height: 100%; object-fit: cover; }
+
+/* BUTTONS */
+.btn-black { background: #000; color: #fff; border: none; padding: 12px 25px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+.btn-gold { background: #bfa37e; color: #fff; border: none; padding: 14px 30px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+.btn-outline-white { background: transparent; border: 1px solid #fff; color: #fff; padding: 14px 30px; border-radius: 10px; margin-left: 15px; cursor: pointer; }
+.mini-badge { background: rgba(255,255,255,0.1); padding: 6px 15px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+
+/* FOOTER */
+.footer { margin-top: 100px; padding: 60px 0 20px; border-top: 1px solid #eee; }
+.footer-main { display: flex; justify-content: space-between; margin-bottom: 50px; }
+.footer-col h3 { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+.footer-col h4 { font-size: 12px; color: #aaa; letter-spacing: 1px; margin-bottom: 15px; }
+.footer-bottom { text-align: center; border-top: 1px solid #f9f9f9; padding-top: 20px; }
+.dev { color: #bfa37e; font-weight: 700; text-decoration: underline; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .menu-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-grid { flex-direction: column; }
+}/* Karusel uchun silliq o'tish effekti */
+.hero-card {
+  height: 500px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  padding: 60px;
+  margin-top: 20px;
+  position: relative;
+  transition: background-image 0.8s ease-in-out; /* Rasm yumshoq almashadi */
+  color: white;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 30px;
+  left: 60px;
+  display: flex;
+  gap: 10px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dot.active {
+  width: 30px;
+  border-radius: 10px;
+  background: #fff;
+}.about-header {
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.about-header h2 {
+  font-size: 36px;
+  font-weight: 800;
+  margin: 15px 0;
+}
+
+/* Katta rasm dizayni */
+.about-main-img {
+  width: 100%;
+  height: 500px;
+  border-radius: 30px; /* Burchaklarni yumaloq qilish */
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.full-width-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Rasm cho'zilib ketmasligi uchun */
+}/* Mahsulot rasmida chiqadigan + tugmasi */
+.img-holder {
+  position: relative; /* Tugmani rasm ustiga qo'yish uchun */
+}
+
+.add-to-cart {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  width: 40px;
+  height: 40px;
+  background: #bfa37e; /* Oltin rang */
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+.add-to-cart:hover {
+  background: #000;
+  transform: scale(1.1);
+}
+
+/* Hover qilinganda rasm biroz qorong'ulashadi */
+.product-card:hover .img-holder img {
+  filter: brightness(0.8);
+}/* MODAL OYNA STILI */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.modal-content h2 { margin-bottom: 20px; font-weight: 800; }
+
+.modal-content input, 
+.modal-content textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  outline: none;
+}
+
+.modal-content textarea { height: 100px; resize: none; }
+
+.modal-actions { display: flex; gap: 10px; }
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #ddd;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+}/* Footer stili pastda turg'un bo'lishi uchun */
+.footer {
+  margin-top: 80px;
+  background: #fff;
+  padding: 60px 0 30px;
+  border-top: 1px solid #eee;
+}
+
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.footer-col h3 { font-size: 22px; margin-bottom: 15px; }
+.footer-col h4 { font-size: 14px; color: #aaa; margin-bottom: 15px; }
+
+.footer-bottom {
+  border-top: 1px solid #f5f5f5;
+  padding-top: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Modal overlay hamma narsadan tepada turishi uchun */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.7);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* NAVBAR */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+.logo-wrapper { display: flex; align-items: center; gap: 10px; }
+.site-logo { width: 40px; height: 40px; border-radius: 50%; }
+.nav-links { display: flex; list-style: none; gap: 30px; cursor: pointer; }
+.nav-links li.active { color: #bfa37e; font-weight: 700; }
+
+/* HERO CARD */
+.hero-card { height: 500px; background-size: cover; background-position: center; border-radius: 30px; display: flex; align-items: center; padding: 60px; position: relative; color: white; margin-top: 20px; transition: 0.5s; }
+.hero-content h1 { font-size: 50px; margin: 20px 0; }
+.hero-content span { color: #bfa37e; }
+.carousel-dots { position: absolute; bottom: 30px; left: 60px; display: flex; gap: 10px; }
+.dot { width: 10px; height: 10px; background: rgba(255,255,255,0.3); border-radius: 50%; }
+.dot.active { width: 30px; border-radius: 10px; background: white; }
+
+/* MENU GRID */
+.menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px; }
+.img-holder { position: relative; height: 280px; border-radius: 20px; overflow: hidden; }
+.img-holder img { width: 100%; height: 100%; object-fit: cover; }
+.add-to-cart { position: absolute; bottom: 15px; right: 15px; width: 40px; height: 40px; background: #bfa37e; border: none; border-radius: 50%; color: white; font-size: 20px; cursor: pointer; }
+
+/* ABOUT GRID */
+.about-grid { display: flex; align-items: center; gap: 60px; padding: 60px 0; }
+.about-image-wrapper { flex: 1; height: 450px; border-radius: 30px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+.about-image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+.about-text-content { flex: 1; }
+.check-icon { background: #bfa37e; color: white; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px; }
+.feature-item { display: flex; align-items: center; margin-bottom: 10px; font-weight: 600; }
+
+/* MODAL */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.modal-content { background: white; padding: 40px; border-radius: 20px; width: 400px; }
+.modal-content input, .modal-content textarea { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 10px; }
+
+/* FOOTER */
+.footer { border-top: 1px solid #eee; margin-top: 80px; padding: 60px 0 20px; }
+.footer-main { display: flex; justify-content: space-between; }
+.dev { color: #bfa37e; font-weight: 700; text-decoration: underline; }
+
+/* BUTTONS */
+.btn-gold { background: #bfa37e; color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; }
+.btn-black { background: #000; color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; }
+.btn-outline-white { background: transparent; border: 1px solid white; color: white; padding: 12px 25px; border-radius: 10px; margin-left: 10px; cursor: pointer; }
+.mini-badge { background: #bfa37e; color: white; padding: 5px 12px; border-radius: 20px; font-size: 10px; font-weight: 700; }/* TELEFON VA PLANSHETLAR UCHUN MOSLASHTIRISH */
+@media (max-width: 768px) {
+  /* Navbar - logotip va tugmani qoldirib, menyuni kichraytiramiz */
+  .nav-links {
+    gap: 15px;
+    font-size: 14px;
+  }
+  
+  .logo-text {
+    font-size: 18px;
+  }
+
+  /* Hero (Karusel) - balandligini kamaytiramiz va yozuvni kichraytiramiz */
+  .hero-card {
+    height: 400px;
+    padding: 30px;
+    text-align: center;
+  }
+
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .carousel-dots {
+    left: 50%;
+    transform: translateX(-50%); /* Nuqtalarni o'rtaga olamiz */
+  }
+
+  /* Mahsulotlar - telefonda 1 ta yoki 2 ta ustun qilamiz */
+  .menu-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+
+  /* Biz haqimizda - Rasmni tepaga, matnni pastga tushiramiz */
+  .about-grid {
+    flex-direction: column;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .about-image-wrapper {
+    width: 100%;
+    height: 300px;
+  }
+
+  .feature-item {
+    justify-content: center; /* Checklarni o'rtaga olamiz */
+  }
+
+  /* Modal - telefonda to'liqroq ko'rinishi uchun */
+  .modal-content {
+    width: 90%;
+    padding: 20px;
+  }
+
+  /* Footer - ustunlarni ketma-ket qilamiz */
+  .footer-main {
+    flex-direction: column;
+    gap: 30px;
+    text-align: center;
+  }
+}@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+/* 1. GLOBAL RESET */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+  font-family: 'Plus Jakarta Sans', sans-serif; 
+}
+
+body { 
+  overflow-x: hidden;
+  background-color: #fff;
+  width: 100%;
+}
+
+/* 2. CONTEXT LIMITER (Eng muhimi!) */
+.container { 
+  width: 100%;
+  max-width: 1200px; /* Katta ekranda shu yerda to'xtaydi */
+  margin: 0 auto; 
+  padding: 0 20px; 
+}
+
+/* 3. NAVBAR */
+.navbar { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  padding: 20px 0; 
+  gap: 15px;
+}
+
+.logo-wrapper { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.site-logo { width: clamp(30px, 5vw, 45px); height: auto; border-radius: 50%; }
+.logo-text { font-size: clamp(16px, 3vw, 22px); font-weight: 800; }
+
+.nav-links { 
+  display: flex; 
+  list-style: none; 
+  gap: clamp(10px, 3vw, 30px); 
+}
+
+.nav-links li { cursor: pointer; font-weight: 600; font-size: clamp(12px, 2vw, 15px); }
+.nav-links li.active { color: #bfa37e; }
+
+/* 4. HERO (KARUSEL) */
+.hero-card { 
+  width: 100%;
+  min-height: clamp(300px, 50vh, 550px); /* Ekran bo'yiga qarab moslashadi */
+  background-size: cover; 
+  background-position: center; 
+  border-radius: 25px; 
+  display: flex; 
+  align-items: center; 
+  padding: clamp(20px, 5vw, 60px); 
+  position: relative; 
+  color: white;
+  margin-bottom: 40px;
+}
+
+.hero-content { max-width: 600px; }
+.hero-content h1 { font-size: clamp(28px, 6vw, 56px); line-height: 1.1; margin: 15px 0; }
+
+/* 5. MENU GRID (Nokia va 4K uchun) */
+.menu-grid { 
+  display: grid; 
+  /* Minimal 280px bo'lgan ustunlar yasaydi, sig'masa o'zi pastga tushadi */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); 
+  gap: 25px; 
+  padding-bottom: 50px;
+}
+
+.product-card { 
+  width: 100%;
+  border-radius: 20px; 
+  overflow: hidden; 
+  background: #fff;
+  transition: 0.3s;
+}
+
+.img-holder { 
+  width: 100%;
+  aspect-ratio: 4 / 3; /* Rasm har doim bir xil proporsiyada turadi */
+  position: relative; 
+}
+
+.img-holder img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 6. ABOUT SECTION (O'sha grid dizayn) */
+.about-grid { 
+  display: flex; 
+  flex-wrap: wrap; /* Sig'masa pastga tushishi uchun */
+  align-items: center; 
+  gap: clamp(20px, 5vw, 60px); 
+  padding: 50px 0;
+}
+
+.about-image-wrapper, .about-text-content { 
+  flex: 1 1 400px; /* Minimal 400px bo'lsa yonma-yon turadi */
+  width: 100%;
+}
+
+.about-image-wrapper img { 
+  width: 100%; 
+  height: auto; 
+  max-height: 500px; 
+  border-radius: 30px; 
+  object-fit: cover; 
+}
+
+/* 7. MODAL (Bot uchun) */
+.modal-overlay { 
+  position: fixed; 
+  inset: 0; /* top, left, right, bottom: 0 */
+  background: rgba(0,0,0,0.85); 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-content { 
+  background: white; 
+  width: 100%; 
+  max-width: 450px; /* Modal ham qochib ketmaydi */
+  padding: clamp(20px, 5vw, 40px); 
+  border-radius: 25px; 
+}
+
+/* 8. FOOTER */
+.footer { 
+  width: 100%;
+  border-top: 1px solid #eee; 
+  padding: 60px 0 30px; 
+}
+
+.footer-main { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+  gap: 40px; 
+}
+
+/* 9. JIDDIY KICHIK EKRANLAR (Nokia va boshqalar) */
+@media (max-width: 480px) {
+  .navbar { justify-content: center; flex-direction: column; }
+  .nav-links { margin-top: 15px; }
+  .hero-card { text-align: center; justify-content: center; padding: 20px; }
+  .hero-btns { justify-content: center; }
+  .btn-outline-white { margin-left: 0; margin-top: 10px; width: 100%; }
+  .btn-gold, .btn-black { width: 100%; }
+}
