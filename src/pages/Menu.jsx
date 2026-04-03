@@ -1,65 +1,57 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
-const Menu = () => {
+function Menu() {
+  const [products] = useState([
+    { id: 1, nomi: "Pahlava", turi: "Shirinliklar", narxi: "25 000" },
+    { id: 2, nomi: "Turk kofesi", turi: "Ichimliklar", narxi: "15 000" },
+    { id: 3, nomi: "Chak-chak", turi: "Shirinliklar", narxi: "20 000" },
+    { id: 4, nomi: "Limonad", turi: "Ichimliklar", narxi: "10 000" }
+  ]);
+
   const [searchTerm, setSearchTerm] = useState("");
-  const [activeCategory, setActiveCategory] = useState("Hammasi");
+  const [category, setCategory] = useState("Hammasi");
 
-  const products = [
-    { name: "Asalli Klassik", price: "140,000 UZS", category: "Shirinliklar", img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" },
-    { name: "Americano Arabica", price: "22,000 UZS", category: "Ichimliklar", img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500" },
-    { name: "Uy Chuchvarasi", price: "60,000 UZS", category: "Taomlar", img: "https://images.unsplash.com/photo-1541529086526-db283c563270?w=500" },
-    { name: "Shokoladli Tort", price: "180,000 UZS", category: "Shirinliklar", img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" }
-  ];
-
-  // Qidiruv va Kategoriya bo'yicha filtrlaymiz
-  const filteredProducts = products.filter(item => {
-    const matchesSearch = item.name.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = activeCategory === "Hammasi" || item.category === activeCategory;
-    return matchesSearch && matchesCategory;
-  });
+  const filtered = products.filter(p => 
+    p.nomi.toLowerCase().includes(searchTerm.toLowerCase()) &&
+    (category === "Hammasi" || p.turi === category)
+  );
 
   return (
-    <div className="menu-container">
-      {/* QIDIRUV SATRI */}
-      <div className="search-bar">
-        <input 
-          type="text" 
-          placeholder="Pishiriqlarni qidirish..." 
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
-      </div>
+    <div style={{ maxWidth: '500px', margin: '0 auto', fontFamily: 'sans-serif' }}>
+      <input 
+        type="text" 
+        placeholder="Qidirish..." 
+        style={{ width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid #ccc', marginBottom: '15px' }}
+        onChange={(e) => setSearchTerm(e.target.value)}
+      />
 
-      {/* FILTR TUGMALARI */}
-      <div className="filter-buttons">
-        {["Hammasi", "Shirinliklar", "Ichimliklar", "Taomlar"].map(cat => (
+      <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
+        {["Hammasi", "Shirinliklar", "Ichimliklar"].map(c => (
           <button 
-            key={cat}
-            className={activeCategory === cat ? "active-filter" : ""}
-            onClick={() => setActiveCategory(cat)}
-          >
-            {cat}
-          </button>
+            key={c} 
+            onClick={() => setCategory(c)}
+            style={{ 
+              padding: '8px 15px', borderRadius: '8px', border: '1px solid #ddd',
+              backgroundColor: category === c ? 'black' : 'white',
+              color: category === c ? 'white' : 'black',
+              cursor: 'pointer'
+            }}
+          >{c}</button>
         ))}
       </div>
 
-      <div className="menu-grid">
-        {filteredProducts.length > 0 ? (
-          filteredProducts.map((item, index) => (
-            <div className="card" key={index}>
-              <img src={item.img} alt={item.name} className="card-img" />
-              <div className="card-body">
-                <div className="card-title">{item.name}</div>
-                <div className="card-price">{item.price}</div>
-              </div>
-            </div>
-          ))
-        ) : (
-          <p style={{textAlign: 'center', gridColumn: '1/-1', padding: '40px'}}>Hech narsa topilmadi...</p>
-        )}
-      </div>
+      {filtered.map(p => (
+        <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '15px', borderBottom: '1px solid #eee' }}>
+          <div>
+            <div style={{ fontWeight: 'bold' }}>{p.nomi}</div>
+            <div style={{ fontSize: '12px', color: '#888' }}>{p.turi}</div>
+            <div style={{ marginTop: '5px' }}>{p.narxi} so'm</div>
+          </div>
+          <button style={{ width: '35px', height: '35px', borderRadius: '50%', border: 'none', backgroundColor: '#f0f0f0', cursor: 'pointer' }}>+</button>
+        </div>
+      ))}
     </div>
   );
-};
+}
 
 export default Menu;
